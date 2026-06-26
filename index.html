@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Kak Allen</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Lora & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #FDFBF7; /* Cream */
+            color: #4A3628; /* Brownie */
+            font-family: 'Lora', serif;
+        }
+        .font-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .kertas-surat {
+            background-color: #F5EBE0; /* Beige */
+            border: 1px solid #E3D5CA;
+            box-shadow: 0 10px 25px rgba(74, 54, 40, 0.05);
+        }
+        .halaman-buku {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#A67C52] selection:text-white px-6 py-8">
+
+    <!-- ================= 1. HALAMAN PASSWORD ================= -->
+    <div id="password-screen" class="min-h-[90vh] flex flex-col justify-center items-center max-w-md mx-auto">
+        <div class="kertas-surat p-8 rounded-2xl w-full text-center space-y-6">
+            <div class="text-3xl">🔒</div>
+            <h2 class="font-title text-xl font-bold text-[#3E2723]">This page is locked</h2>
+            <p class="text-xs text-[#6D4C41]">Please enter the special password to open this gift.</p>
+            
+            <div class="space-y-3">
+                <input type="password" id="password-input" placeholder="Enter password..." 
+                    class="w-full px-4 py-2 rounded-xl border border-[#E3D5CA] bg-[#FDFBF7] text-center focus:outline-none focus:border-[#A67C52] text-sm tracking-widest">
+                <p id="error-message" class="text-xs text-red-600 hidden font-sans">Password salah, coba lagi! 🤫</p>
+            </div>
+
+            <button onclick="checkPassword()" 
+                class="w-full bg-[#3E2723] text-[#FDFBF7] py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold hover:bg-[#5C4033] transition-colors">
+                Unlock Book
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= 2. KONTEN UTAMA BUKU (HIDDEN AWALNYA) ================= -->
+    <div id="main-book" class="hidden max-w-md mx-auto min-h-[90vh] flex flex-col justify-between">
+        
+        <main class="my-auto">
+
+            <!-- PAGE 1 — COVER -->
+            <section id="page-1" class="halaman-buku text-center">
+                <h3 class="text-xs tracking-widest text-[#A67C52] uppercase mb-4">Page 1 — Cover</h3>
+                <h1 class="font-title text-4xl font-bold mb-6 text-[#3E2723] leading-tight">happy birthday,<br>kak allen.</h1>
+                <p class="text-lg italic text-[#5C4033] px-2">"every story deserves a first page. today, this one is yours."</p>
+                <div class="w-12 h-[1px] bg-[#A67C52] mx-auto my-6"></div>
+                <p class="text-[#6D4C41] text-[15px] px-4">before this day becomes another memory, here's a little gift i made just for u.</p>
+            </section>
+
+            <!-- PAGE 2 — BIRTHDAY LETTER -->
+            <section id="page-2" class="halaman-buku hidden">
+                <div class="kertas-surat p-6 rounded-2xl">
+                    <h3 class="text-[10px] tracking-widest text-[#A67C52] uppercase mb-4 text-center border-b border-[#E3D5CA] pb-3">Page 2 — Birthday Letter</h3>
+                    <div class="space-y-4 text-[14px] leading-relaxed text-[#4A3628]">
+                        <p>happy birthday, kak allen. i hope today treats u a little kinder than every other day. i hope u get to smile a little more, laugh a little louder, and spend time doing the things that make u happy.</p>
+                        <p>thank u for always being yourself, because i think that's one of the best things about u.</p>
+                        <p>i know life isn't always easy, but i hope this new chapter brings u more peace, more opportunities, and more moments where everything just feels right. don't forget to take care of yourself, get enough rest, and be proud of how far u've come. u deserve all the good things life has to offer. i genuinely hope this birthday becomes the start of one of ur best years yet. happy birthday once again, kak allen.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3 — 4 WISHES (SECRET INTERACTIVE) -->
+            <section id="page-3" class="halaman-buku hidden">
+                <h3 class="text-[10px] tracking-widest text-[#A67C52] uppercase mb-2 text-center">Page 3 — 4 Wishes</h3>
+                <p class="text-center text-xs text-[#A67C52] italic mb-6">Tap each box to reveal the secret wishes ✨</p>
+                <div class="space-y-3">
+                    
+                    <!-- Wish 1 -->
+                    <div onclick="toggleWish(1)" class="kertas-surat p-4 rounded-xl border-l-4 border-l-[#A67C52] cursor-pointer transition-all duration-300 hover:bg-[#EEDCCC]">
+                        <h4 class="font-title font-bold text-[#8D6E63] text-xs uppercase tracking-wider flex justify-between items-center">
+                            <span>wish #1</span>
+                            <span id="wish-icon-1" class="text-[11px] text-[#A67C52] font-sans bg-[#FDFBF7] px-2 py-0.5 rounded-full border border-[#E3D5CA]">🔒 Tap to open</span>
+                        </h4>
+                        <p id="wish-text-1" class="text-[14px] hidden mt-3 text-[#4A3628] font-semibold">i hope u stay healthy and happy.</p>
+                    </div>
+                    
+                    <!-- Wish 2 -->
+                    <div onclick="toggleWish(2)" class="kertas-surat p-4 rounded-xl border-l-4 border-l-[#A67C52] cursor-pointer transition-all duration-300 hover:bg-[#EEDCCC]">
+                        <h4 class="font-title font-bold text-[#8D6E63] text-xs uppercase tracking-wider flex justify-between items-center">
+                            <span>wish #2</span>
+                            <span id="wish-icon-2" class="text-[11px] text-[#A67C52] font-sans bg-[#FDFBF7] px-2 py-0.5 rounded-full border border-[#E3D5CA]">🔒 Tap to open</span>
+                        </h4>
+                        <p id="wish-text-2" class="text-[14px] hidden mt-3 text-[#4A3628]">i hope everything u've been working for slowly comes true.</p>
+                    </div>
+                    
+                    <!-- Wish 3 -->
+                    <div onclick="toggleWish(3)" class="kertas-surat p-4 rounded-xl border-l-4 border-l-[#A67C52] cursor-pointer transition-all duration-300 hover:bg-[#EEDCCC]">
+                        <h4 class="font-title font-bold text-[#8D6E63] text-xs uppercase tracking-wider flex justify-between items-center">
+                            <span>wish #3</span>
+                            <span id="wish-icon-3" class="text-[11px] text-[#A67C52] font-sans bg-[#FDFBF7] px-2 py-0.5 rounded-full border border-[#E3D5CA]">🔒 Tap to open</span>
+                        </h4>
+                        <p id="wish-text-3" class="text-[14px] hidden mt-3 text-[#4A3628]">i hope u're always surrounded by people who truly care about u.</p>
+                    </div>
+                    
+                    <!-- Wish 4 -->
+                    <div onclick="toggleWish(4)" class="kertas-surat p-4 rounded-xl border-l-4 border-l-[#A67C52] cursor-pointer transition-all duration-300 hover:bg-[#EEDCCC]">
+                        <h4 class="font-title font-bold text-[#8D6E63] text-xs uppercase tracking-wider flex justify-between items-center">
+                            <span>wish #4</span>
+                            <span id="wish-icon-4" class="text-[11px] text-[#A67C52] font-sans bg-[#FDFBF7] px-2 py-0.5 rounded-full border border-[#E3D5CA]">🔒 Tap to open</span>
+                        </h4>
+                        <p id="wish-text-4" class="text-[14px] hidden mt-3 text-[#4A3628]">i hope this year becomes one of ur happiest years.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PAGE 4 — OUR LITTLE STORY -->
+            <section id="page-4" class="halaman-buku hidden">
+                <div class="kertas-surat p-6 rounded-2xl">
+                    <h3 class="text-[10px] tracking-widest text-[#A67C52] uppercase mb-4 text-center border-b border-[#E3D5CA] pb-3">Page 4 — Our Little Story</h3>
+                    <div class="space-y-4 text-[14px] leading-relaxed text-[#4A3628]">
+                        <p>who would've thought a random game on roblox would lead me to meeting someone like u? we started as complete strangers, not knowing anything about each other, but somehow we ended up talking, laughing, and creating memories together.</p>
+                        <p>it's funny how the internet works sometimes. out of all the random people i could've met, i'm really glad i met u.</p>
+                        <p>thank u for every conversation, every laugh, and every little memory we've shared. i'm really grateful our paths crossed, and i hope we'll make even more memories together in the future.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5 — A LITTLE REMINDER -->
+            <section id="page-5" class="halaman-buku hidden">
+                <div class="kertas-surat p-6 rounded-2xl text-center">
+                    <h3 class="text-[10px] tracking-widest text-[#A67C52] uppercase mb-4 border-b border-[#E3D5CA] pb-3">Page 5 — A Little Reminder</h3>
+                    <p class="text-15px italic font-title text-[#5C4033] leading-relaxed mb-4">"life won't always be easy, but i hope u never forget to slow down sometimes."</p>
+                    <p class="text-[14px] leading-relaxed text-[#4A3628]">u don't have to figure everything out all at once. take ur time, celebrate even the smallest wins, and don't forget how far u've already come. i hope u always find a reason to smile, even on the hard days.</p>
+                </div>
+            </section>
+
+            <!-- PAGE 6 — FOR UR FUTURE -->
+            <section id="page-6" class="halaman-buku hidden">
+                <div class="kertas-surat p-6 rounded-2xl">
+                    <h3 class="text-[10px] tracking-widest text-[#A67C52] uppercase mb-4 text-center border-b border-[#E3D5CA] pb-3">Page 6 — For Ur Future</h3>
+                    <div class="space-y-4 text-[14px] leading-relaxed text-[#4A3628]">
+                        <p>wherever life takes u, i hope it treats u kindly. i hope u keep meeting amazing people, making unforgettable memories, and doing the things that make u happy. i hope every year brings u closer to the life u've always wanted.</p>
+                        <p>no matter what happens, keep believing in yourself, keep chasing what makes u happy, and never lose the kind person u are today. i'm wishing u nothing but the best, always.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 7 — CLOSING CARD -->
+            <section id="page-7" class="halaman-buku hidden text-center">
+                <div class="bg-[#3E2723] text-[#FDFBF7] p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-[10px] tracking-widest text-[#D4B89F] uppercase mb-4 border-b border-[#5C4033] pb-3">Page 7 — Closing Card</h3>
+                    <div class="space-y-4 text-[14px] leading-relaxed text-[#EEDCCC]">
+                        <p>and that's the end of this little gift. i know it's nothing big, but every page was made with care, just for u. thanks for taking the time to read everything. i really hope this made ur birthday a little more special.</p>
+                        <p>wishing u a year full of happiness, good health, unforgettable memories, and lots of reasons to smile.</p>
+                    </div>
+                    <div class="w-8 h-[1px] bg-[#D4B89F] mx-auto my-4"></div>
+                    <p class="font-title italic text-[15px] text-white">once again, happy birthday, kak allen.</p>
+                    <p class="text-[11px] text-[#D4B89F] mt-1">take care of yourself, enjoy ur day, and i'll see u in our next adventure.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================= TOMBOL NAVIGASI BUKU ================= -->
+        <footer class="flex justify-between items-center pt-4 border-t border-[#E3D5CA] mt-6">
+            <button id="btn-prev" onclick="movePage(-1)" class="text-xs font-semibold text-[#A67C52] disabled:opacity-20 uppercase tracking-widest" disabled>
+                ← Prev
+            </button>
+            <span id="page-number" class="text-xs text-[#A67C52] font-mono">1 / 7</span>
+            <button id="btn-next" onclick="movePage(1)" class="text-xs font-semibold text-[#A67C52] disabled:opacity-20 uppercase tracking-widest">
+                Next →
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT LOGIK INTERAKTIF -->
+    <script>
+        // Logik Validasi Password
+        function checkPassword() {
+            const inputVal = document.getElementById('password-input').value;
+            const errorEl = document.getElementById('error-message');
+            
+            if (inputVal === '270607') {
+                document.getElementById('password-screen').classList.add('hidden');
+                document.getElementById('main-book').classList.remove('hidden');
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        // Jalankan checkPassword pakai tombol Enter juga biar gampang
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') { checkPassword(); }
+        });
+
+        // Logik Navigasi Halaman
+        let currentPage = 1;
+        const totalPages = 7;
+
+        function movePage(direction) {
+            document.getElementById(`page-${currentPage}`).classList.add('hidden');
+            currentPage += direction;
+            document.getElementById(`page-${currentPage}`).classList.remove('hidden');
+            document.getElementById('page-number').innerText = `${currentPage} / 7`;
+            
+            document.getElementById('btn-prev').disabled = (currentPage === 1);
+            document.getElementById('btn-next').disabled = (currentPage === totalPages);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Logik Secret Wish
+        function toggleWish(id) {
+            const textEl = document.getElementById(`wish-text-${id}`);
+            const iconEl = document.getElementById(`wish-icon-${id}`);
+            
+            if (textEl.classList.contains('hidden')) {
+                textEl.classList.remove('hidden');
+                iconEl.innerText = '🔓 Opened';
+                iconEl.classList.replace('text-[#A67C52]', 'text-green-700');
+            } else {
+                textEl.classList.add('hidden');
+                iconEl.innerText = '🔒 Tap to open';
+                iconEl.classList.replace('text-green-700', 'text-[#A67C52]');
+            }
+        }
+    </script>
+
+</body>
+</html>
+
